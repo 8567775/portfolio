@@ -1,0 +1,338 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>梁子卿 · 实时三维作品集 | Unity · UE5 · Blender</title>
+<meta name="description" content="梁子卿的实时三维作品集：UE5 沉浸式叙事场景《黄粱一梦》、Unity 机甲射击游戏《钢铁荒原》、Blender 全流程超现实场景、Unity 夜间森林漫游场景。">
+<meta name="theme-color" content="#07080b">
+<link rel="preload" as="image" href="assets/img/hero.jpg">
+<link rel="stylesheet" href="assets/css/style.css">
+<noscript><style>.reveal{opacity:1;transform:none}.bar span{transform:scaleX(1)}</style></noscript>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-head" id="siteHead">
+  <a class="brand" href="#top" aria-label="回到顶部">
+    <span class="brand-mark">梁</span>
+    <span class="brand-text">梁子卿<em>PORTFOLIO</em></span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="#works">作品</a>
+    <a href="#skills">技能</a>
+    <a href="#about">关于</a>
+    <a href="#contact">联系</a>
+  </nav>
+  <a class="head-cta" href="mailto:2469771481@qq.com">与我联系</a>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-media" aria-hidden="true">
+      <img src="assets/img/hero.jpg" alt="">
+      <div class="hero-veil"></div>
+    </div>
+
+    <div class="hero-inner">
+      <p class="eyebrow reveal"><span class="dot"></span>实时三维 · 场景美术 · 玩法开发</p>
+      <h1 class="hero-title reveal">
+        把想象<br>
+        搭建成<span class="grad">可漫游的世界</span>
+      </h1>
+      <p class="hero-sub reveal">
+        我是梁子卿，深圳职业技术大学「虚拟现实应用技术」专业在读。
+        用 Unreal Engine 5 与 Unity，独立完成从场景搭建、交互逻辑到性能调优的完整作品 ——
+        下面四件作品，欢迎逐个播放。
+      </p>
+      <div class="hero-actions reveal">
+        <a class="btn btn-primary" href="#works">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+          观看作品
+        </a>
+        <a class="btn btn-ghost" href="#about">关于我</a>
+      </div>
+
+      <dl class="stats reveal">
+        <div><dt>4</dt><dd>完整作品</dd></div>
+        <div><dt>3</dt><dd>主流引擎 / 工具</dd></div>
+        <div><dt>4700<small>+</small></dt><dd>行手写 C# 玩法代码</dd></div>
+        <div><dt>430<small> fps</small></dt><dd>自研项目实机帧率</dd></div>
+      </dl>
+    </div>
+
+    <div class="scroll-hint" aria-hidden="true">
+      <span>SCROLL</span>
+      <i></i>
+    </div>
+  </section>
+
+  <!-- ============ WORKS ============ -->
+  <section class="section works" id="works">
+    <div class="sec-head reveal">
+      <div>
+        <p class="sec-kicker">01 — SELECTED WORKS</p>
+        <h2 class="sec-title">作品集</h2>
+      </div>
+      <p class="sec-note">四段影像，来自四个从零开始的实时三维项目。<br>点击卡片即可全屏播放。</p>
+    </div>
+
+    <div class="filters reveal" role="tablist" aria-label="按引擎筛选作品">
+      <button class="chip is-active" data-filter="all" role="tab" aria-selected="true">全部</button>
+      <button class="chip" data-filter="ue5" role="tab" aria-selected="false">Unreal Engine 5</button>
+      <button class="chip" data-filter="unity" role="tab" aria-selected="false">Unity</button>
+      <button class="chip" data-filter="blender" role="tab" aria-selected="false">Blender</button>
+    </div>
+
+    <div class="grid" id="workGrid">
+
+      <!-- 01 黄粱一梦 -->
+      <article class="card card--wide" data-engine="ue5"
+               data-points="基于 UE5.4 + PCG 程序化生成河流、森林等自然场景，完成地形、水系与植被的真实化搭建|运用三维高斯（3DGS）制作动态引路人角色，并通过光影与后处理调优场景渲染质感|设计三段式递进剧情与场景触发交互系统（地面指引、点位触发跳转），保障剧情流程闭环|负责资源精简与性能调优，修复渲染卡顿、交互失效等问题，保障项目稳定运行"
+               data-video="videos/huangliang-yimeng.mp4"
+               data-title="黄粱一梦"
+               data-sub="UE5 沉浸式叙事场景"
+               data-meta="场景技术 ｜ 2025.11 – 2026.01 ｜ 03:57 ｜ UE 5.4"
+               data-tags="Unreal Engine 5.4,PCG 程序化生成,3DGS,Sequencer,蓝图文案">
+        <button class="card-hit" type="button" aria-label="播放《黄粱一梦》">
+          <span class="card-poster">
+            <img src="assets/img/poster-huangliang.jpg" alt="《黄粱一梦》UE5 场景画面" loading="lazy">
+            <span class="poster-shade"></span>
+            <span class="play" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+            </span>
+            <span class="dur">03:57</span>
+          </span>
+          <span class="card-body">
+            <span class="card-idx">01</span>
+            <span class="card-title">黄粱一梦</span>
+            <span class="card-sub">UE5 沉浸式叙事场景 ｜ 场景技术</span>
+            <span class="card-desc">基于 PCG 生成河流与森林，用三维高斯重建动态引路人，构建三段式递进的梦境叙事。</span>
+            <span class="card-tags"><i>UE 5.4</i><i>PCG</i><i>3DGS</i><i>Sequencer</i></span>
+          </span>
+        </button>
+      </article>
+
+      <!-- 02 钢铁荒原 -->
+      <article class="card" data-engine="unity"
+               data-points="独立完成 23 个 C# 脚本、约 4700 行的完整玩法框架：双形态变形、弹道与溅射判定、敌人 AI、波次与 Boss 调度|设计三类差异化敌人与递增难度曲线，配合局内强化商店与补给掉落，构建「战斗—收益—成长」玩法闭环|程序化搭建 400+ 物件的废土地图，接入 HDRI 黄昏光照|持续性能治理，运行帧率稳定 430 FPS，独立完成需求拆解、实现、测试与调优全流程"
+               data-video="videos/steel-wasteland.mp4"
+               data-title="钢铁荒原"
+               data-sub="Unity 3D 机甲射击游戏"
+               data-meta="独立开发 ｜ 2026 ｜ 03:04 ｜ Unity / C#"
+               data-tags="Unity,C# 架构,双形态变形,敌人 AI,波次与 Boss">
+        <button class="card-hit" type="button" aria-label="播放《钢铁荒原》">
+          <span class="card-poster">
+            <img src="assets/img/poster-steel.jpg" alt="《钢铁荒原》游戏画面" loading="lazy">
+            <span class="poster-shade"></span>
+            <span class="play" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+            </span>
+            <span class="dur">03:04</span>
+          </span>
+          <span class="card-body">
+            <span class="card-idx">02</span>
+            <span class="card-title">钢铁荒原</span>
+            <span class="card-sub">Unity 3D 机甲射击游戏 ｜ 独立开发</span>
+            <span class="card-desc">23 个脚本、约 4700 行的完整玩法框架：双形态变形、波次与 Boss 调度、局内强化商店。</span>
+            <span class="card-tags"><i>Unity</i><i>C#</i><i>敌人 AI</i><i>430 FPS</i></span>
+          </span>
+        </button>
+      </article>
+
+      <!-- 03 梦核 · 墟境 -->
+      <article class="card" data-engine="blender"
+               data-points="独立完成白模、UV、材质、灯光到渲染的全流程，搭建由现代建筑体块、巨树结构、东方祭台与发光人形组成的超现实拼贴空间|以体积光、辉光与冷暖对撞的布光方案，塑造「梦核」式的空间错位与氛围叙事|负责镜头调度与成片剪辑，在 7 秒内完成多个空间的跳跃式切换"
+               data-video="videos/dream-core.mp4"
+               data-title="梦核 · 墟境"
+               data-sub="Blender 全流程超现实场景"
+               data-meta="独立制作 ｜ 2026 ｜ 00:07 ｜ Blender"
+               data-tags="Blender,建模 / UV,材质与灯光,渲染,剪辑">
+        <button class="card-hit" type="button" aria-label="播放《梦核 · 墟境》">
+          <span class="card-poster">
+            <img src="assets/img/poster-dreamcore.jpg" alt="《梦核 · 墟境》Blender 场景画面" loading="lazy">
+            <span class="poster-shade"></span>
+            <span class="play" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+            </span>
+            <span class="dur">00:07</span>
+          </span>
+          <span class="card-body">
+            <span class="card-idx">03</span>
+            <span class="card-title">梦核 · 墟境</span>
+            <span class="card-sub">Blender 全流程超现实场景 ｜ 独立制作</span>
+            <span class="card-desc">现代建筑体块、巨树与东方祭台在同一空间错位拼贴，用冷暖对撞的布光讲一个七秒的梦。</span>
+            <span class="card-tags"><i>Blender</i><i>材质 / 灯光</i><i>渲染</i><i>剪辑</i></span>
+          </span>
+        </button>
+      </article>
+
+      <!-- 04 萤夜森林 -->
+      <article class="card card--wide" data-engine="unity"
+               data-points="使用 Unity Terrain 与植被工具程序化生成夜间森林，以雾效、体积光与紫调风格化光照构建空间层次|完成第三人称角色控制与镜头跟随，围绕幽灵目标设计清理式关卡流程，UI 实时反馈击杀进度|通过 LOD、植被密度分级与材质合批控制绘制开销，保证夜景下的稳定帧率"
+               data-video="videos/firefly-forest.mp4"
+               data-title="萤夜森林"
+               data-sub="Unity 3D 夜间森林场景与漫游"
+               data-meta="独立制作 ｜ 2026 ｜ 01:35 ｜ Unity"
+               data-tags="Unity,Terrain 地形,植被散布,第三人称控制,UI 任务反馈">
+        <button class="card-hit" type="button" aria-label="播放《萤夜森林》">
+          <span class="card-poster">
+            <img src="assets/img/poster-firefly.jpg" alt="《萤夜森林》Unity 场景画面" loading="lazy">
+            <span class="poster-shade"></span>
+            <span class="play" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+            </span>
+            <span class="dur">01:35</span>
+          </span>
+          <span class="card-body">
+            <span class="card-idx">04</span>
+            <span class="card-title">萤夜森林</span>
+            <span class="card-sub">Unity 3D 夜间森林场景 ｜ 独立制作</span>
+            <span class="card-desc">程序化生成紫调夜森林与雾效氛围，第三人称漫游 + 幽灵清理目标，UI 实时反馈进度。</span>
+            <span class="card-tags"><i>Unity</i><i>Terrain</i><i>植被散布</i><i>第三人称</i></span>
+          </span>
+        </button>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section class="section skills" id="skills">
+    <div class="sec-head reveal">
+      <div>
+        <p class="sec-kicker">02 — TOOLKIT</p>
+        <h2 class="sec-title">专业技能</h2>
+      </div>
+      <p class="sec-note">从引擎到美术、从逻辑到调优，一条完整的实时三维生产链路。</p>
+    </div>
+
+    <div class="skill-grid">
+      <div class="skill-card reveal">
+        <h3>引擎开发</h3>
+        <p>Unity（C#）与 Unreal Engine 5（蓝图为主，具备 C++ 基础），独立完成多个完整项目，熟悉组件化架构与 AI 行为逻辑调度。</p>
+        <div class="bar"><span></span></div>
+        <ul class="chips"><li>Unity</li><li>Unreal Engine 5</li><li>C#</li><li>蓝图 / C++</li></ul>
+      </div>
+      <div class="skill-card reveal">
+        <h3>程序化与场景</h3>
+        <p>UE PCG 程序化生成、地形 / 水系 / 植被搭建、光照与后处理调优、Sequencer 过场动画制作。</p>
+        <div class="bar"><span></span></div>
+        <ul class="chips"><li>PCG</li><li>Terrain</li><li>光照 / 后处理</li><li>Sequencer</li></ul>
+      </div>
+      <div class="skill-card reveal">
+        <h3>美术工具链</h3>
+        <p>Blender 建模与骨骼绑定、全流程渲染出片，Photoshop 素材处理，三维高斯（3DGS）重建。</p>
+        <div class="bar"><span></span></div>
+        <ul class="chips"><li>Blender</li><li>Photoshop</li><li>3DGS</li><li>剪辑</li></ul>
+      </div>
+      <div class="skill-card reveal">
+        <h3>工程与协作</h3>
+        <p>模块化设计、性能分析与调优、资源管线管理、技术文档撰写；具备场景部署与运维经验。</p>
+        <div class="bar"><span></span></div>
+        <ul class="chips"><li>性能调优</li><li>资源管线</li><li>技术文档</li><li>AI 协同</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section about" id="about">
+    <div class="sec-head reveal">
+      <div>
+        <p class="sec-kicker">03 — ABOUT</p>
+        <h2 class="sec-title">关于我</h2>
+      </div>
+    </div>
+
+    <div class="about-layout">
+      <div class="about-text reveal">
+        <p class="lead">梁子卿，21 岁，深圳。虚拟现实应用技术专业，2027 届。</p>
+        <p>做作品的习惯是「先跑通，再打磨」：先把场景、交互、玩法连成闭环，再回头逐项治理帧率、资源与手感。四个作品覆盖了 UE5 叙事场景、Unity 完整玩法、Blender 全流程与 Unity 场景漫游 —— 既做美术，也写逻辑。</p>
+        <p>在校期间担任副班长，参与院学生会与第十五届全运会志愿服务（累计 110 小时），习惯在多方沟通与现场压力下把事情推进到位。</p>
+        <div class="about-actions">
+          <a class="btn btn-primary" href="assets/梁子卿_简历.pdf" download>下载简历 PDF</a>
+          <a class="btn btn-ghost" href="mailto:2469771481@qq.com">2469771481@qq.com</a>
+        </div>
+      </div>
+
+      <div class="fact-card reveal">
+        <div class="fact">
+          <span class="fact-k">教育</span>
+          <span class="fact-v">深圳职业技术大学<br>虚拟现实应用技术（大专）<br><em>2024.09 – 2027.06</em></span>
+        </div>
+        <div class="fact">
+          <span class="fact-k">学业</span>
+          <span class="fact-v">GPA 3.4 / 4.0，班级前 5%、年级前 10%</span>
+        </div>
+        <div class="fact">
+          <span class="fact-k">证书</span>
+          <span class="fact-v">华为 HCIA-AI、CET-4、C1 驾驶证</span>
+        </div>
+        <div class="fact">
+          <span class="fact-k">获奖</span>
+          <span class="fact-v">校三等奖学金、世界华人作文大赛二等奖、院十大歌手</span>
+        </div>
+        <div class="fact">
+          <span class="fact-k">方向</span>
+          <span class="fact-v">场景美术 / 技术美术 / Unity·UE 开发 · 期望城市：深圳</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section contact" id="contact">
+    <div class="contact-inner reveal">
+      <p class="sec-kicker">04 — CONTACT</p>
+      <h2 class="contact-title">下一个世界，<br>一起搭。</h2>
+      <p class="contact-sub">如果你需要一位能同时处理场景与逻辑的实时三维方向实习生 —— 随时联系我。</p>
+      <div class="contact-links">
+        <a href="mailto:2469771481@qq.com">2469771481@qq.com</a>
+        <a href="tel:13138751346">131 3875 1346</a>
+      </div>
+    </div>
+    <div class="contact-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <p>© <span id="year">2026</span> 梁子卿 · 作品集</p>
+  <p class="foot-tools">Unreal Engine 5 · Unity · Blender</p>
+</footer>
+
+<!-- ============ PLAYER MODAL ============ -->
+<div class="modal" id="playerModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <div>
+        <h3 id="modalTitle">作品</h3>
+        <p id="modalMeta"></p>
+      </div>
+      <button class="modal-close" type="button" data-close aria-label="关闭播放器">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-video">
+      <video id="modalVideo" controls playsinline preload="metadata"></video>
+    </div>
+    <div class="modal-foot">
+      <div class="modal-info">
+        <p id="modalDesc"></p>
+        <ul class="points" id="modalPoints"></ul>
+      </div>
+      <div class="modal-side">
+        <span class="modal-side-k">技术要点</span>
+        <ul class="chips" id="modalTags"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
