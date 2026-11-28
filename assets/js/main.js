@@ -123,6 +123,8 @@
     if (bvid) {
       // 优先用 B 站播放器：国内满速、自适应码率
       videoBox.classList.add('is-bili');
+      const bl = doc.getElementById('biliLink');
+      if (bl) bl.href = 'https://www.bilibili.com/video/' + bvid + '/';
       video.removeAttribute('src');
       video.load();
       frame.src = 'https://player.bilibili.com/player.html?bvid=' + encodeURIComponent(bvid) +

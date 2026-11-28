@@ -582,3 +582,13 @@ section[id],#top{scroll-margin-top:92px}
 }
 .modal-video.is-bili video{display:none}
 .modal-video.is-bili .bili-frame{display:block}
+
+/* B 站播放：视频下方的高清提示条 */
+.bili-bar{display:none;padding:12px 26px 0;text-align:right}
+.modal-video.is-bili + .bili-bar{display:block}
+.bili-bar a{
+  font-size:12px;letter-spacing:.02em;color:#c3cadb;
+  border-bottom:1px solid rgba(255,255,255,.28);padding-bottom:2px;
+  transition:color .25s,border-color .25s;
+}
+.bili-bar a:hover{color:#fff;border-color:#fff}
