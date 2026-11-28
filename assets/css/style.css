@@ -574,3 +574,11 @@ section[id],#top{scroll-margin-top:92px}
   .modal-panel{max-height:100svh;border-radius:0;height:100%}
   .modal-video video{max-height:none}
 }
+
+/* B 站播放器（国内 CDN，比本地 mp4 快得多） */
+.bili-frame{
+  display:none;width:min(100%, calc(52svh * 16 / 9));aspect-ratio:16/9;
+  max-height:52svh;margin:0 auto;border:0;background:#000;
+}
+.modal-video.is-bili video{display:none}
+.modal-video.is-bili .bili-frame{display:block}

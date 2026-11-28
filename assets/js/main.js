@@ -116,6 +116,26 @@
       });
 
     const posterEl = card.querySelector('.card-poster img');
+    const bvid = (d.bvid || '').trim();
+    const videoBox = video.parentElement;
+    const frame = doc.getElementById('biliFrame');
+
+    if (bvid) {
+      // 优先用 B 站播放器：国内满速、自适应码率
+      videoBox.classList.add('is-bili');
+      video.removeAttribute('src');
+      video.load();
+      frame.src = 'https://player.bilibili.com/player.html?bvid=' + encodeURIComponent(bvid) +
+                  '&page=1&high_quality=1&danmaku=0&autoplay=0';
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      doc.body.classList.add('is-locked');
+      doc.querySelector('.modal-close').focus({ preventScroll: true });
+      return;
+    }
+
+    videoBox.classList.remove('is-bili');
+    frame.src = 'about:blank';
     video.poster = posterEl ? posterEl.currentSrc || posterEl.src : '';
     video.src = d.video;
     video.currentTime = 0;
@@ -132,6 +152,8 @@
   function closePlayer() {
     if (!modal.classList.contains('is-open')) return;
     video.pause();
+    const frame = doc.getElementById('biliFrame');
+    if (frame) frame.src = 'about:blank';
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
     doc.body.classList.remove('is-locked');
