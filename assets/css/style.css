@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
    梁子卿 · 实时三维作品集
    ============================================================ */
 
@@ -583,7 +583,7 @@ section[id],#top{scroll-margin-top:92px}
 .modal-video.is-bili video{display:none}
 .modal-video.is-bili .bili-frame{display:block}
 
-/* 播放器下方的来源切换条：默认本地高清，网络慢时可切换 B 站 */
+/* 播放器下方的来源切换条：默认 B 站，需要更高画质时可切换 GitHub 高清原片 */
 .bili-bar{
   display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap;
   padding:12px 26px 0;

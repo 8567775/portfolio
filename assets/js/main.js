@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
    梁子卿 · 作品集 交互脚本
    ============================================================ */
 (function () {
@@ -105,7 +105,7 @@
     video.currentTime = 0;
     const p = video.play();
     if (p && typeof p.catch === 'function') p.catch(() => {});
-    if (biliToggle) biliToggle.textContent = '加载慢？用 B 站播放';
+    if (biliToggle) biliToggle.textContent = '切回 B 站播放';
   }
 
   function showBili(card) {
@@ -118,7 +118,7 @@
     video.load();
     frame.src = 'https://player.bilibili.com/player.html?bvid=' + encodeURIComponent(bvid) +
                 '&page=1&high_quality=1&danmaku=0&autoplay=0';
-    if (biliToggle) biliToggle.textContent = '切换回高清原片';
+    if (biliToggle) biliToggle.textContent = '切换到高清原片（GitHub）';
   }
 
   function openPlayer(card) {
@@ -159,7 +159,7 @@
       if (bvid) {
         const bl = doc.getElementById('biliLink');
         if (bl) bl.href = 'https://www.bilibili.com/video/' + bvid + '/';
-        if (biliToggle) biliToggle.textContent = '加载慢？用 B 站播放';
+        if (biliToggle) biliToggle.textContent = '切换到高清原片（GitHub）';
       }
     }
 
@@ -167,10 +167,10 @@
     modal.setAttribute('aria-hidden', 'false');
     doc.body.classList.add('is-locked');
 
-    if (d.video) {
-      showLocal(card);
-    } else if (bvid) {
+    if (bvid) {
       showBili(card);
+    } else if (d.video) {
+      showLocal(card);
     } else {
       videoBox.classList.remove('is-bili');
       frame.src = 'about:blank';
@@ -212,7 +212,7 @@
   const videoWrap = video.parentElement;
   const hint = doc.createElement('p');
   hint.className = 'video-hint';
-  hint.textContent = '视频暂时无法播放：请确认 videos 文件夹里的文件完整，或点击上方「用 B 站播放」，也可换用 Microsoft Edge / Chrome 打开本页。';
+  hint.textContent = '视频暂时无法播放：请确认网络可访问 GitHub，或点击上方「切回 B 站播放」，也可换用 Microsoft Edge / Chrome 打开本页。';
   video.addEventListener('error', () => {
     if (video.getAttribute('src') && !videoWrap.querySelector('.video-hint')) {
       videoWrap.appendChild(hint);
