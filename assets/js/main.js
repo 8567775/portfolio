@@ -14,6 +14,11 @@
   const mTags = doc.getElementById('modalTags');
   const mPoints = doc.getElementById('modalPoints');
   const grid = doc.getElementById('workGrid');
+  const biliBar = doc.getElementById('biliBar');
+  const biliToggle = doc.getElementById('biliToggle');
+  const frame = doc.getElementById('biliFrame');
+  const videoBox = video.parentElement;
+  let currentCard = null;
 
   let lastFocus = null;
 
@@ -84,9 +89,42 @@
   });
 
   /* ---------- 打开播放器 ---------- */
+  function clearHint() {
+    const old = videoBox.querySelector('.video-hint');
+    if (old) old.remove();
+  }
+
+  function showLocal(card) {
+    const d = card.dataset;
+    const posterEl = card.querySelector('.card-poster img');
+    clearHint();
+    videoBox.classList.remove('is-bili');
+    frame.src = 'about:blank';
+    video.poster = posterEl ? posterEl.currentSrc || posterEl.src : '';
+    video.src = d.video;
+    video.currentTime = 0;
+    const p = video.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+    if (biliToggle) biliToggle.textContent = '加载慢？用 B 站播放';
+  }
+
+  function showBili(card) {
+    const bvid = (card.dataset.bvid || '').trim();
+    if (!bvid) return;
+    clearHint();
+    videoBox.classList.add('is-bili');
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    frame.src = 'https://player.bilibili.com/player.html?bvid=' + encodeURIComponent(bvid) +
+                '&page=1&high_quality=1&danmaku=0&autoplay=0';
+    if (biliToggle) biliToggle.textContent = '切换回高清原片';
+  }
+
   function openPlayer(card) {
     const d = card.dataset;
     lastFocus = doc.activeElement;
+    currentCard = card;
 
     const descEl = card.querySelector('.card-desc');
     mTitle.textContent = d.title || '作品';
@@ -115,47 +153,39 @@
         mPoints.appendChild(li);
       });
 
-    const posterEl = card.querySelector('.card-poster img');
     const bvid = (d.bvid || '').trim();
-    const videoBox = video.parentElement;
-    const frame = doc.getElementById('biliFrame');
-
-    if (bvid) {
-      // 优先用 B 站播放器：国内满速、自适应码率
-      videoBox.classList.add('is-bili');
-      const bl = doc.getElementById('biliLink');
-      if (bl) bl.href = 'https://www.bilibili.com/video/' + bvid + '/';
-      video.removeAttribute('src');
-      video.load();
-      frame.src = 'https://player.bilibili.com/player.html?bvid=' + encodeURIComponent(bvid) +
-                  '&page=1&high_quality=1&danmaku=0&autoplay=0';
-      modal.classList.add('is-open');
-      modal.setAttribute('aria-hidden', 'false');
-      doc.body.classList.add('is-locked');
-      doc.querySelector('.modal-close').focus({ preventScroll: true });
-      return;
+    if (biliBar) {
+      biliBar.hidden = !bvid;
+      if (bvid) {
+        const bl = doc.getElementById('biliLink');
+        if (bl) bl.href = 'https://www.bilibili.com/video/' + bvid + '/';
+        if (biliToggle) biliToggle.textContent = '加载慢？用 B 站播放';
+      }
     }
-
-    videoBox.classList.remove('is-bili');
-    frame.src = 'about:blank';
-    video.poster = posterEl ? posterEl.currentSrc || posterEl.src : '';
-    video.src = d.video;
-    video.currentTime = 0;
 
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     doc.body.classList.add('is-locked');
 
-    const p = video.play();
-    if (p && typeof p.catch === 'function') p.catch(() => {});
+    if (d.video) {
+      showLocal(card);
+    } else if (bvid) {
+      showBili(card);
+    } else {
+      videoBox.classList.remove('is-bili');
+      frame.src = 'about:blank';
+      video.removeAttribute('src');
+      video.load();
+    }
+
     doc.querySelector('.modal-close').focus({ preventScroll: true });
   }
 
   function closePlayer() {
     if (!modal.classList.contains('is-open')) return;
     video.pause();
-    const frame = doc.getElementById('biliFrame');
-    if (frame) frame.src = 'about:blank';
+    frame.src = 'about:blank';
+    videoBox.classList.remove('is-bili');
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
     doc.body.classList.remove('is-locked');
@@ -164,16 +194,25 @@
       if (!modal.classList.contains('is-open')) {
         video.removeAttribute('src');
         video.load();
+        currentCard = null;
       }
     }, 380);
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+
+  if (biliToggle) {
+    biliToggle.addEventListener('click', () => {
+      if (!currentCard) return;
+      if (videoBox.classList.contains('is-bili')) showLocal(currentCard);
+      else showBili(currentCard);
+    });
   }
 
   /* ---------- 视频无法解码时给出提示（如系统缺少 HEVC 解码器） ---------- */
   const videoWrap = video.parentElement;
   const hint = doc.createElement('p');
   hint.className = 'video-hint';
-  hint.textContent = '视频暂时无法播放：请确认 videos 文件夹里的文件完整，或换用 Microsoft Edge / Chrome 打开本页。';
+  hint.textContent = '视频暂时无法播放：请确认 videos 文件夹里的文件完整，或点击上方「用 B 站播放」，也可换用 Microsoft Edge / Chrome 打开本页。';
   video.addEventListener('error', () => {
     if (video.getAttribute('src') && !videoWrap.querySelector('.video-hint')) {
       videoWrap.appendChild(hint);
